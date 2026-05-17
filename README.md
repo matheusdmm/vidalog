@@ -1,42 +1,49 @@
-# sv
+# Health Dashboard
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A privacy-first health tracking app that runs entirely in your browser.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **BMI** — real-time Body Mass Index with visual gauge and classification
+- **Body Fat %** — U.S. Navy circumference method (waist, neck, hip)
+- **Ideal Weight** — healthy range based on your height
+- **Weight Tracker** — log entries over time, visualize progress on a chart, export/import JSON
+- **Daily Habits** — create habits, track streaks, auto-resets at local midnight
+- **FAQ / Help** — explains calculations, JSON format, and how to use an LLM to generate import data
 
-```sh
-# create a new project
-npx sv create my-app
+## Tech stack
+
+- [SvelteKit](https://kit.svelte.dev/) (Svelte 5 runes)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- TypeScript
+- Vite
+- All data stored in `localStorage` - no backend for now
+
+## Getting started
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start dev server
+pnpm run dev
+
+# Build for production
+pnpm run build
+
+# Preview production build
+pnpm run preview
 ```
 
-To recreate this project with the same configuration:
+## Routes
 
-```sh
-# recreate this project
-pnpm dlx sv@0.15.3 create --template minimal --types ts --install pnpm .
-```
+| Path       | Description                     |
+| ---------- | ------------------------------- |
+| `/`        | Main dashboard                  |
+| `/privacy` | LGPD compliance & data deletion |
+| `/faq`     | Help, JSON format, calculations |
 
-## Developing
+## License
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+[CC BY-NC 4.0](./LICENSE) — free to use and adapt with attribution, not for commercial use.  
+Copyright (c) 2026 Matheus da Fonseca Dummer
