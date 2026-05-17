@@ -1,8 +1,41 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { Habit } from '$lib/types';
 
 	const STORAGE_KEY = 'imc-habits';
-	const today = new Date().toISOString().slice(0, 10);
+
+	function localDateString(d = new Date()) {
+		return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+	}
+
+	function localTimeString(d = new Date()) {
+		return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+	}
+
+	let today = $state(localDateString());
+	let now = $state(localTimeString());
+
+	onMount(() => {
+		let rolloverTimer: ReturnType<typeof setTimeout>;
+		let clockInterval: ReturnType<typeof setInterval>;
+
+		function scheduleRollover() {
+			const d = new Date();
+			const midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+			rolloverTimer = setTimeout(() => {
+				today = localDateString();
+				scheduleRollover();
+			}, midnight.getTime() - d.getTime());
+		}
+
+		scheduleRollover();
+		clockInterval = setInterval(() => { now = localTimeString(); }, 60_000);
+
+		return () => {
+			clearTimeout(rolloverTimer);
+			clearInterval(clockInterval);
+		};
+	});
 
 	function load(): Habit[] {
 		if (typeof localStorage === 'undefined') return [];
@@ -58,8 +91,7 @@
 		let count = 0;
 		const d = new Date();
 		while (true) {
-			const key = d.toISOString().slice(0, 10);
-			if (!habit.completedDates.includes(key)) break;
+			if (!habit.completedDates.includes(localDateString(d))) break;
 			count++;
 			d.setDate(d.getDate() - 1);
 		}
@@ -72,7 +104,10 @@
 </script>
 
 <section class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-	<h2 class="text-lg font-semibold text-gray-800 mb-4">Daily Habits</h2>
+	<div class="flex items-center justify-between mb-4">
+		<h2 class="text-lg font-semibold text-gray-800">Daily Habits</h2>
+		<span class="text-sm font-medium text-gray-400 tabular-nums">{now}</span>
+	</div>
 
 	<!-- Add habit -->
 	<div class="flex gap-2 mb-5">

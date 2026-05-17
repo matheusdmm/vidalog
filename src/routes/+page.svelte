@@ -86,6 +86,30 @@
           Enter your measurements to see results in real time
         </p>
       </div>
+      <div class="flex items-center gap-3 mt-1">
+        <a
+          href="/faq"
+          class="text-xs text-gray-400 hover:text-emerald-600 transition-colors flex items-center gap-1"
+          title="Help & FAQ"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          Help
+        </a>
+        <a
+          href="/privacy"
+          class="text-xs text-gray-400 hover:text-emerald-600 transition-colors flex items-center gap-1"
+          title="Privacy & Data"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          Privacy
+        </a>
+      </div>
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -103,6 +127,7 @@
               >
               <input
                 type="number"
+                inputmode="decimal"
                 min="30"
                 max="300"
                 step="0.1"
@@ -117,6 +142,7 @@
               >
               <input
                 type="number"
+                inputmode="numeric"
                 min="100"
                 max="250"
                 bind:value={height}
@@ -130,6 +156,7 @@
               >
               <input
                 type="number"
+                inputmode="numeric"
                 min="10"
                 max="120"
                 bind:value={age}
@@ -163,6 +190,7 @@
               >
               <input
                 type="number"
+                inputmode="decimal"
                 min="40"
                 max="200"
                 step="0.5"
@@ -176,6 +204,7 @@
               >
               <input
                 type="number"
+                inputmode="decimal"
                 min="20"
                 max="80"
                 step="0.5"
@@ -190,6 +219,7 @@
                 >
                 <input
                   type="number"
+                  inputmode="decimal"
                   min="50"
                   max="200"
                   step="0.5"

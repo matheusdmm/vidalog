@@ -194,6 +194,7 @@
 		/>
 		<input
 			type="number"
+			inputmode="decimal"
 			bind:value={newWeight}
 			min="20" max="300" step="0.1"
 			placeholder="Weight (kg)"
